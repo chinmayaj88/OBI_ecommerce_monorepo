@@ -1,0 +1,43 @@
+{
+  "name": "ecommerce-monorepo",
+  "version": "1.0.0",
+  "description": "E-commerce microservices monorepo with NestJS, RabbitMQ, and PostgreSQL",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run start:dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "format": "prettier --write \"**/*.{ts,js,json,md}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{ts,js,json,md}\" --ignore-path .gitignore",
+    "type-check": "turbo run build --dry-run",
+    "clean": "pnpm exec -- turbo run clean 2>nul || echo Skipping turbo clean (dependencies not installed); npx rimraf node_modules .turbo 2>nul || echo Clean complete",
+    "clean:all": "npx rimraf node_modules .turbo services/api-gateway/node_modules services/api-gateway/dist services/auth-service/node_modules services/auth-service/dist services/customer-service/node_modules services/customer-service/dist services/product-order-service/node_modules services/product-order-service/dist || true",
+    "start:infra": "cd infrastructure && docker-compose up -d",
+    "stop:infra": "cd infrastructure && docker-compose down",
+    "migration:run:all": "turbo run migration:run",
+    "seed:all": "turbo run seed"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-prettier": "^5.2.2",
+    "prettier": "^3.4.2",
+    "rimraf": "^6.1.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "dependencies": {
+    "@nestjs/swagger": "^11.2.3",
+    "@nestjs/terminus": "^11.0.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
